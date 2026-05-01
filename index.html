@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>図書館・蔵書検索</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">📚</div>
+      <h1>図書館・蔵書検索</h1>
+      <p class="subtitle">カーリルAPIで近隣の図書館と蔵書を検索</p>
+    </header>
+
+    <!-- タブ -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('library', this)">🏛 図書館を探す</button>
+      <button class="tab" onclick="switchTab('book', this)">📖 本を探す</button>
+    </div>
+
+    <!-- 図書館検索 -->
+    <div id="tab-library" class="tab-content">
+      <div class="search-box">
+        <div class="search-row">
+          <input type="text" id="pref-input" placeholder="都道府県（例：東京都）">
+          <input type="text" id="city-input" placeholder="市区町村（例：千代田区）">
+          <button onclick="searchByCity()">検索</button>
+        </div>
+        <div class="divider">または</div>
+        <button class="geo-btn" onclick="searchByLocation()">📍 現在地から探す</button>
+      </div>
+    </div>
+
+    <!-- 本を探す -->
+    <div id="tab-book" class="tab-content hidden">
+      <div class="search-box">
+        <div class="search-row">
+          <input type="text" id="book-title" placeholder="本のタイトル（例：吾輩は猫である）">
+          <button onclick="searchBook()">検索</button>
+        </div>
+        <div class="search-row" style="margin-top:10px;">
+          <input type="text" id="book-pref" placeholder="都道府県（例：東京都）">
+          <input type="text" id="book-city" placeholder="市区町村（例：千代田区）">
+        </div>
+        <div class="divider">または</div>
+        <button class="geo-btn" onclick="useGeoForBook()">📍 現在地の図書館で探す</button>
+      </div>
+      <!-- 本の候補 -->
+      <div id="book-candidates" class="book-candidates hidden"></div>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

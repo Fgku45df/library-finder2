@@ -1,0 +1,251 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background: #f0f4f8;
+  color: #2d3748;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+header { text-align: center; margin-bottom: 28px; }
+.logo { font-size: 48px; margin-bottom: 10px; }
+h1 { font-size: 26px; font-weight: 700; color: #1a365d; margin-bottom: 6px; }
+.subtitle { font-size: 14px; color: #718096; }
+
+/* タブ */
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  background: #e2e8f0;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #718096;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #fff;
+  color: #2b6cb0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.tab-content.hidden { display: none; }
+
+/* 検索ボックス */
+.search-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 130px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-row input:focus { border-color: #4299e1; }
+
+.search-row button, .search-box button:not(.geo-btn) {
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.search-row button:hover { background: #2c5282; }
+
+.divider {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 13px;
+  margin: 14px 0;
+  position: relative;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.geo-btn {
+  width: 100%;
+  background: #ebf8ff !important;
+  color: #2b6cb0 !important;
+  border: 1px solid #bee3f8 !important;
+  border-radius: 8px;
+  padding: 12px !important;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.geo-btn:hover { background: #bee3f8 !important; }
+
+/* 本の候補 */
+.book-candidates {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+.book-candidates.hidden { display: none; }
+
+.book-candidates h3 {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 12px;
+}
+
+.book-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: 1px solid transparent;
+}
+
+.book-item:hover { background: #ebf8ff; border-color: #bee3f8; }
+.book-item.selected { background: #ebf8ff; border-color: #4299e1; }
+
+.book-thumb {
+  width: 40px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.book-info { flex: 1; min-width: 0; }
+.book-info .title { font-size: 14px; font-weight: 600; color: #1a365d; }
+.book-info .author { font-size: 12px; color: #718096; margin-top: 2px; }
+.book-info .isbn { font-size: 11px; color: #a0aec0; margin-top: 2px; }
+
+.check-btn {
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.check-btn:hover { background: #2c5282; }
+
+/* ステータス */
+.status {
+  text-align: center;
+  color: #718096;
+  font-size: 14px;
+  min-height: 24px;
+  margin-bottom: 8px;
+}
+
+.status.error { color: #e53e3e; }
+
+/* 結果 */
+.results { display: flex; flex-direction: column; gap: 12px; }
+
+.library-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border-left: 4px solid #4299e1;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.library-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.library-card.has-book { border-left-color: #48bb78; }
+.library-card.no-book { border-left-color: #fc8181; opacity: 0.7; }
+
+.library-name { font-size: 16px; font-weight: 700; color: #1a365d; margin-bottom: 6px; }
+.library-address { font-size: 13px; color: #718096; margin-bottom: 8px; }
+
+.library-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+
+.availability {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.avail-ok { background: #c6f6d5; color: #276749; }
+.avail-lending { background: #fed7d7; color: #9b2335; }
+.avail-other { background: #fefcbf; color: #744210; }
+
+.library-link {
+  font-size: 12px;
+  color: #4299e1;
+  text-decoration: none;
+  padding: 3px 10px;
+  border: 1px solid #bee3f8;
+  border-radius: 20px;
+  transition: background 0.15s;
+}
+
+.library-link:hover { background: #ebf8ff; }
+.empty { text-align: center; color: #a0aec0; font-size: 14px; padding: 40px; }
